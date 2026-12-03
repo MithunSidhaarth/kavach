@@ -1,0 +1,54 @@
+{
+ "random_forest_v1_rerun": {
+  "desc": "v1 model rerun: RF(100) on event counts + length, threshold tuned on validation",
+  "threshold": 0.225,
+  "precision": 0.9899,
+  "recall": 0.9988,
+  "f1": 0.9943,
+  "tp": 1660,
+  "fp": 17,
+  "fn": 2,
+  "tn": 55828,
+  "val_f1": 0.9974,
+  "brier": 0.00076
+ },
+ "random_forest_v2": {
+  "desc": "RF(200) on counts + length + distinct + Markov-surprise + boundary/run features, threshold tuned on validation",
+  "threshold": 0.475,
+  "precision": 0.9928,
+  "recall": 0.997,
+  "f1": 0.9949,
+  "tp": 1657,
+  "fp": 12,
+  "fn": 5,
+  "tn": 55833,
+  "val_f1": 0.9982,
+  "brier": 0.0003
+ },
+ "hist_gradient_boosting": {
+  "desc": "HGB(400, early stop) on v2 features, threshold tuned on validation",
+  "threshold": 0.125,
+  "precision": 0.9934,
+  "recall": 0.9994,
+  "f1": 0.9964,
+  "tp": 1661,
+  "fp": 11,
+  "fn": 1,
+  "tn": 55834,
+  "val_f1": 0.9988,
+  "brier": 0.00019
+ },
+ "ensemble_calibrated": {
+  "desc": "soft vote RF v2 + HGB, isotonic-calibrated on validation, threshold tuned on validation",
+  "threshold": 0.05,
+  "precision": 0.9934,
+  "recall": 0.9994,
+  "f1": 0.9964,
+  "tp": 1661,
+  "fp": 11,
+  "fn": 1,
+  "tn": 55834,
+  "val_f1": 0.9988,
+  "brier": 0.00018
+ }
+}

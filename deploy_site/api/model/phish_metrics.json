@@ -1,0 +1,155 @@
+{
+ "hgb_url_features": {
+  "roc_auc": 0.9509,
+  "pr_auc": 0.956,
+  "f1@0.5": 0.8789,
+  "recall@1%FPR": 0.597,
+  "recall@0.1%FPR": 0.4046,
+  "brier": 0.0858
+ },
+ "char_ngram_url": {
+  "roc_auc": 0.9732,
+  "pr_auc": 0.975,
+  "f1@0.5": 0.9103,
+  "recall@1%FPR": 0.7312,
+  "recall@0.1%FPR": 0.5201,
+  "brier": 0.0693
+ },
+ "stacked_calibrated": {
+  "roc_auc": 0.9801,
+  "pr_auc": 0.9806,
+  "f1@0.5": 0.9344,
+  "recall@1%FPR": 0.8399,
+  "recall@0.1%FPR": 0.6787,
+  "brier": 0.0504
+ },
+ "tranco_top5k_fpr": {
+  "n": 10000,
+  "fpr_hgb@0.5": 0.0002,
+  "fpr_ngram@0.5": 0.0028,
+  "fpr_stacked@0.5": 0.0,
+  "fpr_stacked@0.8": 0.0,
+  "flagged_examples": []
+ },
+ "lookalike_suite": {
+  "n": 24,
+  "flagged@0.5": 21,
+  "min_prob": 0.176,
+  "examples": [
+   {
+    "url": "http://paypal-secure-login.com/",
+    "p": 0.75
+   },
+   {
+    "url": "https://paypal.verify-account.net/signin",
+    "p": 1.0
+   },
+   {
+    "url": "http://paypal.com.secure-check.tk/",
+    "p": 1.0
+   },
+   {
+    "url": "https://paypa1.com/login",
+    "p": 0.981
+   },
+   {
+    "url": "http://appleid.apple.com.verify-session.info/",
+    "p": 1.0
+   },
+   {
+    "url": "https://apple-idlocked.com/unlock",
+    "p": 0.909
+   },
+   {
+    "url": "http://login-microsoftonline.com/verify",
+    "p": 1.0
+   },
+   {
+    "url": "https://micros0ft-support.net/password-reset",
+    "p": 0.417
+   },
+   {
+    "url": "http://amazon-security-update.top/billing",
+    "p": 1.0
+   },
+   {
+    "url": "https://amaz0n.com.signin-account.click/",
+    "p": 0.985
+   },
+   {
+    "url": "http://hdfc-bank-kyc.in/update",
+    "p": 0.982
+   },
+   {
+    "url": "https://hdfc.com.kyc-verify.work/",
+    "p": 0.985
+   },
+   {
+    "url": "http://icici.net.securelogin.xyz/",
+    "p": 1.0
+   },
+   {
+    "url": "https://sbi-kyc-update.top/",
+    "p": 0.176
+   },
+   {
+    "url": "http://paytm-wallet-verify.com/",
+    "p": 0.276
+   },
+   {
+    "url": "https://paytm.com.claim-reward.monster/",
+    "p": 0.981
+   },
+   {
+    "url": "http://whatsapp-verify.account-confirm.top/",
+    "p": 1.0
+   },
+   {
+    "url": "https://facebook.com.security-check.stream/login",
+    "p": 0.985
+   },
+   {
+    "url": "http://instagram.copyright-help.net/appeal",
+    "p": 0.824
+   },
+   {
+    "url": "https://netflix-billing-update.com/",
+    "p": 0.737
+   },
+   {
+    "url": "http://coinbase-wallet.connect-dapp.xyz/",
+    "p": 0.909
+   },
+   {
+    "url": "https://metamask.io.wallet-sync.top/",
+    "p": 0.909
+   },
+   {
+    "url": "http://dhl-parcel-track.top/redelivery",
+    "p": 0.981
+   },
+   {
+    "url": "https://incometax-refund-gov.in.com/claim",
+    "p": 0.748
+   }
+  ]
+ },
+ "feature_validation": {
+  "kept": 36,
+  "dropped_from_schema": [
+   "avg_words_raw (94.6% parity)",
+   "avg_word_path (94.6% parity)",
+   "ip / nb_com / https_token / nb_subdomains / char_repeat / prefix_suffix / random_domain / shortening_service / abnormal_subdomain / phish_hints / brand_* (dataset columns inconsistent with published rules)",
+   "all WHOIS/traffic/index external features (need third-party services)"
+  ],
+  "note": "each kept feature reproduced the dataset column at >=95% exact agreement on dataset URLs; same code ships to the website runtime"
+ },
+ "dataset": {
+  "name": "pirocheto/phishing-url (Hannousse & Yahiouche 2021, Eng. App. AI 104)",
+  "license": "CC-BY-4.0",
+  "n_train": 7658,
+  "n_test": 3772,
+  "domain_adaptation": "Tranco popular domains as extra benign rows (tranco[5k:13k] train, tranco[13k:15k] val, root+www variants); tranco[:5k] held out for the popular-site FPR eval",
+  "split": "provided test set held out; 15% of train for stacking+calibration"
+ }
+}

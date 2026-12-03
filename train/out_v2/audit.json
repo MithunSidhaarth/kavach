@@ -1,0 +1,1 @@
+{"unique_train_sequences": 16099, "train_seqs_with_conflicting_labels": 5, "test_blocks_with_sequence_seen_in_train": 56327, "test_blocks": 57507, "note": "blocks are the split unit; identical sequences across splits are reported, and the unseen-sequence subset is scored separately"}

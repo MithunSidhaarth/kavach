@@ -1,0 +1,22 @@
+{
+ "test_blocks": 1180,
+ "anomalies": 347,
+ "rf_v2": {
+  "precision": 0.9744,
+  "recall": 0.9885,
+  "f1": 0.9814,
+  "tp": 343,
+  "fp": 9,
+  "fn": 4,
+  "tn": 824
+ },
+ "ensemble_calibrated": {
+  "precision": 0.9775,
+  "recall": 1.0,
+  "f1": 0.9886,
+  "tp": 347,
+  "fp": 8,
+  "fn": 0,
+  "tn": 825
+ }
+}

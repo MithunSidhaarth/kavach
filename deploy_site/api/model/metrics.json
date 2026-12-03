@@ -1,0 +1,165 @@
+{
+ "dataset": {
+  "source": "honicky/hdfs-logs-encoded-blocks (Loghub HDFS_v1, Drain-parsed)",
+  "train_blocks": 460048,
+  "val_blocks": 57506,
+  "test_blocks": 57507,
+  "test_anomalies": 1662,
+  "train_anomaly_rate": 0.0293
+ },
+ "shipped_model": "hgb_calibrated",
+ "overlap_audit": {
+  "unique_train_sequences": 16099,
+  "train_seqs_with_conflicting_labels": 5,
+  "test_blocks_with_sequence_seen_in_train": 56327,
+  "test_blocks": 57507,
+  "note": "blocks are the split unit; identical sequences across splits are reported, and the unseen-sequence subset is scored separately"
+ },
+ "models": {
+  "baseline_length_rule": {
+   "desc": "flag block if its event count differs from the usual 19 by >= 14",
+   "precision": 0.6208,
+   "recall": 0.4374,
+   "f1": 0.5132,
+   "tp": 727,
+   "fp": 444,
+   "fn": 935,
+   "tn": 55401,
+   "val_f1": 0.4952
+  },
+  "baseline_rare_event_rule": {
+   "desc": "flag block if it contains any event template with id >= 10 (rare templates). Threshold picked on validation.",
+   "threshold": 10,
+   "precision": 0.8682,
+   "recall": 0.8285,
+   "f1": 0.8479,
+   "tp": 1377,
+   "fp": 209,
+   "fn": 285,
+   "tn": 55636,
+   "val_f1": 0.8516
+  },
+  "isolation_forest": {
+   "desc": "unsupervised: fit on normal blocks only, threshold chosen on validation",
+   "precision": 0.217,
+   "recall": 0.2587,
+   "f1": 0.236,
+   "tp": 430,
+   "fp": 1552,
+   "fn": 1232,
+   "tn": 54293,
+   "val_f1": 0.2288
+  },
+  "deeplog_lstm": {
+   "desc": "unsupervised DeepLog-style LSTM (window 10, flag block if actual next event outside top-7); trained on normal blocks only; g picked on validation",
+   "top_g": 7,
+   "epochs": 15,
+   "device": "cpu",
+   "precision": 0.942,
+   "recall": 0.4007,
+   "f1": 0.5623,
+   "tp": 666,
+   "fp": 41,
+   "fn": 996,
+   "tn": 55804,
+   "val_f1": 0.5569
+  },
+  "random_forest_v1_rerun": {
+   "desc": "v1 model rerun: RF(100) on event counts + length, threshold tuned on validation",
+   "threshold": 0.225,
+   "precision": 0.9899,
+   "recall": 0.9988,
+   "f1": 0.9943,
+   "tp": 1660,
+   "fp": 17,
+   "fn": 2,
+   "tn": 55828,
+   "val_f1": 0.9974,
+   "brier": 0.00076
+  },
+  "random_forest_v2": {
+   "desc": "RF(200) on counts + length + distinct + Markov-surprise + boundary/run features, threshold tuned on validation",
+   "threshold": 0.475,
+   "precision": 0.9928,
+   "recall": 0.997,
+   "f1": 0.9949,
+   "tp": 1657,
+   "fp": 12,
+   "fn": 5,
+   "tn": 55833,
+   "val_f1": 0.9982,
+   "brier": 0.0003
+  },
+  "hist_gradient_boosting": {
+   "desc": "HGB(400, early stop) on v2 features, threshold tuned on validation",
+   "threshold": 0.125,
+   "precision": 0.9934,
+   "recall": 0.9994,
+   "f1": 0.9964,
+   "tp": 1661,
+   "fp": 11,
+   "fn": 1,
+   "tn": 55834,
+   "val_f1": 0.9988,
+   "brier": 0.00019
+  },
+  "ensemble_calibrated": {
+   "desc": "soft vote RF v2 + HGB, isotonic-calibrated on validation, threshold tuned on validation",
+   "threshold": 0.05,
+   "precision": 0.9934,
+   "recall": 0.9994,
+   "f1": 0.9964,
+   "tp": 1661,
+   "fp": 11,
+   "fn": 1,
+   "tn": 55834,
+   "val_f1": 0.9988,
+   "brier": 0.00018
+  },
+  "hgb_calibrated": {
+   "desc": "SHIPPED: histogram gradient boosting (202 trees) on v2 features, isotonic-calibrated on validation, threshold 0.05 (validation F1 is flat 0.9988 for any threshold in 0.001-0.05, probabilities are well separated)",
+   "threshold": 0.05,
+   "precision": 0.9934,
+   "recall": 0.9994,
+   "f1": 0.9964,
+   "tp": 1661,
+   "fp": 11,
+   "fn": 1,
+   "tn": 55834,
+   "val_f1": 0.9988,
+   "brier": 0.00017
+  }
+ },
+ "unseen_sequence_subset": {
+  "note": "harder slice: test blocks whose exact event sequence never appeared in training",
+  "test_blocks": 1180,
+  "anomalies": 347,
+  "rf_v2": {
+   "precision": 0.9744,
+   "recall": 0.9885,
+   "f1": 0.9814,
+   "tp": 343,
+   "fp": 9,
+   "fn": 4,
+   "tn": 824
+  },
+  "ensemble_calibrated": {
+   "precision": 0.9775,
+   "recall": 1.0,
+   "f1": 0.9886,
+   "tp": 347,
+   "fp": 8,
+   "fn": 0,
+   "tn": 825
+  },
+  "hgb_calibrated": {
+   "precision": 0.9775,
+   "recall": 1.0,
+   "f1": 0.9886,
+   "tp": 347,
+   "fp": 8,
+   "fn": 0,
+   "tn": 825
+  }
+ }
+}

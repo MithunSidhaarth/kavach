@@ -1,0 +1,23 @@
+{
+ "hgb_calibrated": {
+  "threshold": 0.05,
+  "precision": 0.9934,
+  "recall": 0.9994,
+  "f1": 0.9964,
+  "tp": 1661,
+  "fp": 11,
+  "fn": 1,
+  "tn": 55834,
+  "val_f1": 0.9988,
+  "brier": 0.00017
+ },
+ "unseen": {
+  "precision": 0.9775,
+  "recall": 1.0,
+  "f1": 0.9886,
+  "tp": 347,
+  "fp": 8,
+  "fn": 0,
+  "tn": 825
+ }
+}
