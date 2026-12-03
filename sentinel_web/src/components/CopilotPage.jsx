@@ -37,7 +37,7 @@ export default function CopilotPage() {
         <ul className="ok" style={{ gridTemplateColumns: '1fr' }}>
           <li>Only the repositories you pick on GitHub. You can remove access at any time in GitHub settings.</li>
           <li>Permissions: read and write file contents, and pull requests. Nothing else. No access to other repositories, settings or secrets.</li>
-          <li>Changes go on a new branch named sentinel/security-headers-... in a pull request. Your main branch is never touched.</li>
+          <li>Changes go on a new branch named kavach/security-headers-... in a pull request. Your main branch is never touched.</li>
           <li>Your GitHub sign-in token stays in a secure cookie in your browser for one hour. We store nothing on a server.</li>
           <li>Scope today: security headers in vercel.json, a Netlify or Cloudflare _headers file, or a snippets file for nginx and Apache. Items that can break a site, like a Content-Security-Policy, are listed in the pull request for you to decide.</li>
         </ul>

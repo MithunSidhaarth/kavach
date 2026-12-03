@@ -4,7 +4,7 @@ import { barTo, revealIn, countUp } from '../lib/anim.js'
 
 const NAMES = {
   baseline_length_rule: ['Rule: odd number of messages', 'no'], baseline_rare_event_rule: ['Rule: has a rare message type', 'no (one setting tuned)'],
-  isolation_forest: ['AI: Isolation Forest', 'no'], deeplog_lstm: ['AI: DeepLog-style LSTM', 'no'],
+  isolation_forest: ['AI: Isolation Forest', 'no'], deeplog_lstm: ['AI: DeepLog-style LSTM (under-trained baseline)', 'no'],
   random_forest_v1_rerun: ['AI: Random Forest v1 (message counts only)', 'yes'],
   random_forest_v2: ['AI: Random Forest v2 (richer clues)', 'yes'],
   hist_gradient_boosting: ['AI: Gradient boosting', 'yes'],
@@ -55,7 +55,8 @@ export default function ModelPage() {
         <div className="panel" style={{ marginTop: 18 }} data-reveal>
           <div className="tag">Honest evaluation</div>
           <h3 style={{ margin: '8px 0 6px' }}>How good is it, really?</h3>
-          <p className="small">Tested on {m.dataset.test_blocks.toLocaleString()} stories it had never seen. {m.dataset.test_anomalies.toLocaleString()} were real problems (about {(m.dataset.test_anomalies / m.dataset.test_blocks * 100).toFixed(1)}%). <b>Caught</b> (recall) is how many of the real problems it found. <b>Trustworthy alarms</b> (precision) is how many of its alarms were real. <b>Overall</b> (F1) combines both from 0 to 100.</p>
+          <p className="small"><b>The number that counts:</b> on the {m.unseen_sequence_subset ? m.unseen_sequence_subset.test_blocks.toLocaleString() : '1,180'} test stories whose exact pattern never appeared in training, the shipped model caught {m.unseen_sequence_subset ? m.unseen_sequence_subset.hgb_calibrated.tp.toLocaleString() : '347'} of {m.unseen_sequence_subset ? m.unseen_sequence_subset.anomalies.toLocaleString() : '347'} real problems (recall {m.unseen_sequence_subset ? Math.round(m.unseen_sequence_subset.hgb_calibrated.recall * 100) : 100}%) with {m.unseen_sequence_subset ? m.unseen_sequence_subset.hgb_calibrated.fp : 8} false alarms (F1 98.9). Small sample, so treat it as promising, not proven.</p>
+          <p className="small">The full test set has {m.dataset.test_blocks.toLocaleString()} stories ({m.dataset.test_anomalies.toLocaleString()} real problems). Honest caveat: about 98% of them share an exact pattern with training stories, so headline scores on the full set are mostly memorisation. <b>Caught</b> (recall) is how many real problems a method found. <b>Trustworthy alarms</b> (precision) is how many of its alarms were real. <b>Overall</b> (F1) combines both from 0 to 100.</p>
           <div style={{ overflowX: 'auto' }}>
             <table><thead><tr><th>Method</th><th>Learns from answers?</th><th className="num">Caught</th><th className="num">Trustworthy</th><th className="num">Overall</th><th /></tr></thead>
               <tbody>{Object.entries(m.models).map(([k, v]) => { const n = NAMES[k] || [k, '']; const live = k === 'hgb_calibrated'; return (
@@ -70,8 +71,7 @@ export default function ModelPage() {
                   <div style={{ borderColor: 'rgba(255,159,90,.45)' }}>{cur.fp.toLocaleString()}<small>false alarms</small></div><div>{cur.tn.toLocaleString()}<small>correctly normal</small></div></div></div>
               <p className="small">{cur.desc}. Click a row to see its mistakes. A false alarm costs an investigator's time; a missed problem costs more. Compare how the numbers trade off.</p>
             </div>)}
-          {m.unseen_sequence_subset && m.unseen_sequence_subset.hgb_calibrated && (
-            <p className="small" style={{ marginTop: 14 }}>Harder check: {m.unseen_sequence_subset.test_blocks.toLocaleString()} test stories had an exact pattern that never appeared in training. On those, the shipped model caught {m.unseen_sequence_subset.hgb_calibrated.tp} of {m.unseen_sequence_subset.anomalies} real problems ({Math.round(m.unseen_sequence_subset.hgb_calibrated.recall * 100)}%) with {m.unseen_sequence_subset.hgb_calibrated.fp} false alarms.</p>)}
+          <p className="small mut" style={{ marginTop: 14 }}>Fair-play note: the DeepLog baseline here ran 15 epochs on a CPU and under-fits (recall 40%); published DeepLog scores about 96 F1 on this dataset, so beating this baseline is not evidence the model is strong. A one-line rule ("flag a story containing a rare message") already scores 85 on the full test set.</p>
         </div>
       )}
       {phish && (

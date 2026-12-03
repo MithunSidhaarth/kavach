@@ -37,11 +37,16 @@ def configured():
 
 
 def key_ready():
-    return True   # the cookie only ever holds the visitor's own token, so a built-in signing key is enough; env keys override it
+    # Token mode needs a real random signing key from the environment; without one we refuse
+    # rather than fall back to a public constant (which would allow cookie/state forgery).
+    return bool(os.environ.get("COPILOT_COOKIE_KEY") or os.environ.get("GH_APP_CLIENT_SECRET"))
 
 
 def _key():
-    return hashlib.sha256(("eip|" + (os.environ.get("COPILOT_COOKIE_KEY") or os.environ.get("GH_APP_CLIENT_SECRET") or "sentinel-token-mode")).encode()).digest()
+    k = os.environ.get("COPILOT_COOKIE_KEY") or os.environ.get("GH_APP_CLIENT_SECRET")
+    if not k:
+        raise RuntimeError("cookie signing key not configured")
+    return hashlib.sha256(("eip|" + k).encode()).digest()
 
 
 def seal(v):

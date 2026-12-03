@@ -16,8 +16,9 @@ MODEL = AnomalyModel()          # loaded once per server instance (module import
 
 
 def client_key():
+    # Trust the rightmost XFF hop (appended by the platform edge), not the client-supplied leftmost.
     xff = request.headers.get("x-forwarded-for", "")
-    return (xff.split(",")[0].strip() or request.remote_addr or "?")
+    return (xff.split(",")[-1].strip() or request.remote_addr or "?")
 
 
 def err(msg, code=400):

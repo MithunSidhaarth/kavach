@@ -1,6 +1,8 @@
 """Tests for the v2 passive scanner and assistant. Pure functions only, no network."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "deploy_site", "api"))
+import os as _os
+_os.environ.setdefault("COPILOT_COOKIE_KEY", "test-key")
 from eip_core import scanner, assistant, kb
 
 GOOD_HDR = [("strict-transport-security", "max-age=63072000; includeSubDomains"),
